@@ -1,0 +1,64 @@
+=>History Commands
+
+=>Clear Terminal
+clear
+ctrl+m+l
+
+ctrl+m (new line)
+ctrl+l (clear)
+
+
+
+=>Close Terminal
+exit
+ctrl+d
+
+=>Cursor to start char in Terminal
+ctrl+a
+
+=>Cursor to end char in Terminal
+ctrl+e
+
+=>Find used commands again
+ctrl+r
+enter (if you want to use)
+ctrl+g (if you want to cancel)
+
+=>Command Callback
+Press up arrow key 		(callback)
+Press up down key 		(callback)
+!!				  		(callback last command and run again)
+history					(see all commands history)
+history 5				(see last 5 commands history)
+!212					(callback history from commands history and run again)
+!155:p 					(get command from commands history just print)
+history -c 				(clear all history)
+
+=>wget
+wget https://storage.googleapis.com/pod_public/1300/150537.jpg
+
+=>
+ctrl+alt+t
+ls
+ls -l		(list)
+ls -a		(all file)
+ls -l -a	
+ls -la 	or 	ls -al
+ls -lah
+cat .bash-history
+vi .bash-history
+ctrl+c
+:qa
+
+=>
+ls -l -a
+history
+ ls -la
+history  		(don't keep in history start with space)
+
+cd
+cd
+cd
+cd 
+cd
+history (if type many times  ! history record only one times)

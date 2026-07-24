@@ -1,0 +1,66 @@
+=>File Permission
+
+drwxrwxr-x 2 zipzac zipzac 4096 Mar 20 22:43 myfolder1
+-rw-rw-r-- 1 zipzac zipzac  254 Mar 22 09:05 l10which.txt
+
+drwxrwxr-x			= permission
+2 					= numbers of links
+zipzac 				= Owner name
+zipzac 				= Group name
+4096 				= numbers of bytes in the file
+Mar 20 22:43 		= Last mocification time
+myfolder1 			= file folder name
+
+.		This directory
+.. 		Parent directory
+-		File
+d 		Directory
+
+---------------------
+
+=>File Permission
+
+Read (r) 	= 4 		allows a file to be read
+Write (w) 	= 2 		allows a file to modified
+Execute (x) = 1 		allows to execution of a file
+
+=> Permission Categories
+Category 		Symbol
+User 			u
+Group 			g
+Other 			o
+All 			a
+
+=> Changing Permission
+Item 			Meaning
+chmod 			Change mode command
+ugoa 			user group other all
++-= 			Add,Substract,Set permission
+rwx 			Read,Write,Execute
+
+=> Directory Listion Attributes
+
+numeric value			4(read)		2(write) 	1(execute) 		Permission Name
+0 						-			-			-				no permission
+1 						-			-			x 				execute only
+2 						-  			w 			- 				write only
+3 						- 			w 			x 				write & execute
+4 						r 			- 			- 				read only
+5 						r 			- 			x 				read & execute
+6 						r 			w 			- 				read & write
+7 						r 			w 			x 				read/write/execute 
+
+
+
+(Note : to go) (type owner group other)
+d or -  		rwx 			rwx 			rwx
+type			user/owner 		group 			other
+
+
+=> Commonly Used Permission
+Symbolic 					Octal
+-rwx------				700
+-rwxr-xr-x					755
+-rw-rw-r--					664
+-rw-rw----					660
+-rw-r--r--					644

@@ -1,0 +1,83 @@
+=>Folder Navigation
+
+. 		= This directory
+..		= The parent directory
+cd		= Go to next directory
+cd - 	= Change to the previous directory
+/		= Directory separator (foward slash)
+
+=>Check current directory
+pwd			/home/administrator
+
+ls
+ls .. 		// administrator
+ls ../..	// bin	dev	lib libx32root snap var boot etc...
+
+
+
+ctrl+alt+t
+ls
+cd Music/
+ls
+cd folderone/
+ls
+cd 1/
+ls
+cd ..
+ls
+cd ..
+ls
+pwd			// /home/administrator/Music
+cd 'folder two'
+ls
+cd ..
+pwd			// /home/administrator/Music
+cd folder\ two
+
+
+ctrl+alt+t
+ls
+cd Music/
+ls
+cd folderone/
+ls
+cd 1/
+ls
+cd
+pwd			// /home/adminstrator
+
+
+ctrl+alt+t
+ls
+cd Music/
+ls
+cd folderone/
+ls
+cd 1/
+ls
+cd - 		// /home/adminstrator/Music/folderone
+cd -		// /hove/adminstrator/Music/folderone/1
+cd - 		// /home/adminstrator/Music/folderone
+cd -		// /hove/adminstrator/Music/folderone/1
+
+
+
+ctrl+alt+t
+ls
+cd Music/
+ls
+cd folderone/
+ls
+cd 1/
+ls
+cd --		// /home/adminstrator (note : still in to home folder)
+
+ctrl+alt+t
+ls
+cd Music/
+ls folderone/
+ls
+cd 1/
+ls
+cd / 		// /home/adminstrator/ (note : under root folder)
+	

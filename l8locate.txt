@@ -1,0 +1,18 @@
+=>locate (need to install)
+
+sudo apt install plocate
+
+cd /var/lib/plocate
+ls
+sudo updatedb
+
+cd --
+
+locate -i l5file		(-i is for no case sensitive)
+locate l5 l5file		(case sensitive)
+locate -i *l5file*
+locate -i *l5file
+locate -i l5file*
+locate -i 'l5file*'		(no result)
+
+

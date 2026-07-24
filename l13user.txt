@@ -1,0 +1,162 @@
+=>For Shutdown
+sudo poweroff
+
+=>For restart (reboot)
+sudo reboot
+
+=>Check Currently User
+who						 // zipzac   :1           2024-03-22 08:26 (:1)
+whoami					 // zipzac
+
+=>Check Host Name
+hostname				 // zipzac-7460
+
+=>Check 32bit processor or 64bit processor
+uname -a 
+uname -i or uname -m		//x86_64
+getconf LONG_BIT			//64
+
+
+=>Login as Root User
+apt-get update 		// 13 : Permission denied
+
+sudo -s				
+apt-get update
+exit
+
+	(or)
+
+sudo su
+apt-get update
+exit
+
+
+=>Setpassword or Changing root's password
+sudo passwd root
+new password : 123456789
+return password : 123456789
+
+=>Login as Root User
+=Method 1
+sudo -s							//root@zipzac:/home/zipzac#(no need password)
+
+=Method 2  					
+sudo su 						//root@zipzac:/home/zipzac#
+
+=Method 3 						(su = switch user )
+su - 							//root@zipzac:~#
+password : 123456789
+
+=Method 4				
+su 								//root@zipzac:/home/zipzac#
+exit (or)   su zipzac
+
+=>Changing Password of Current User
+passwd
+
+=>Create New User Account
+
+=Method 1
+sudo useradd user1
+(just created account, without user1 folder)
+
+=Method 2
+sudo useradd user2 -m 		(migration)
+(you will see system user2 folder in under home folder)
+
+=>Display all users
+compgen -u									(only username)
+getent passwd (or) cat /etc/passwd			(all info)
+
+=>Display single users
+getend passwd user1							(single user all info)
+id											(current login user info)
+id user1									(single user group info)
+
+=>Set user password in terminal
+sudo passwd user1
+
+=>Switch user in terminal
+su user1
+
+
+
+ls -l
+su user1
+whoami
+cd /
+ls
+cd home 
+ls -l
+cd zipzac 					//error can't access
+mkdir user1 				//error can't access
+ls
+exit
+
+ls -l
+su user2
+whoami
+cd /
+ls
+cd home 
+ls -l
+cd zipzac 					//error can't access
+cd user1					//error can't access
+cd user2
+mkdir userfolder2
+echo "Hello" > file0.txt
+ls
+exit
+
+
+ls -l
+su user3
+whoami
+cd /
+ls
+cd home 
+ls -l
+cd zipzac 					//error can't access
+cd user1					//error can't access
+cd user2  					//error can't access
+cd user3
+mkdir userfolder3
+echo "Hello" > file0.txt
+ls
+exit
+
+
+=>Delete User
+
+=Method 1
+sudo deluser user2 						(delete user without deleting user file)
+	(or)
+sudo userdel user2
+
+=Method 2
+sudo deluser --remove-home user3 		(delete user & user files)
+
+
+
+sudo useradd user1			(without message / without password / without info)
+compgen -u
+
+sudo adduser user2 			(with message / with password / with info)
+compgen -u
+
+sudo useradd user3 -m
+compgen -u
+sudo passwd user3
+
+
+=>Lock or Unlock user password
+sudo passwd -l user3 			(Lock)
+sudo passwd -u user3 			(Unlock)
+
+=>Rename User
+
+=Method 1  			(user name changed / but home/user4 directory will not change)
+sudo usermod -l user40 user4
+
+=Method 2  			(user name changed but home/user4 directory will change)
+sudo usermod -l user40 -d /home/user40 -m user4

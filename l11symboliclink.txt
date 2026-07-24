@@ -1,0 +1,63 @@
+=> Symbolic Link
+
+ls -l
+mkdir -p l11folder
+ls -l
+cd l11folder
+echo "Hello sir" > file0.txt
+ls
+cat file0.txt
+
+ln -s l11folder l11shorcut 			(ln = link , s = symbolic)
+ls -l
+cd l11shortcut
+ls -l
+cd file0.txt
+
+
+
+cd l11folder
+ls
+echo "Hello World" > file1.txt
+ls
+
+cd -
+cd l11shortcut
+ls
+cat file1.txt
+
+
+=Remove Symboliclink folder
+
+cd -
+rm -rf l11shortcut
+ls -l
+cd l11folder
+ls
+
+-----
+
+=Romove Original folder
+
+cd -
+ln -s l11folder l11shortcut
+ls -l
+
+cd - 
+rm -rf l11folder
+ls -l
+
+cd l11shortcut
+
+
+= In Different Folder
+ln -s ~/Documents/linuxbatch1/l11folder l11shortcut		(in desktop)
+
+					(or)
+
+ln -s ~/Documents/linuxbatch1/l11folder ~/Desktop/l11shortcut	(in linuxbatch1)
+cd
+ls
+cd Desktop
+ls
+cd l11shortcut

@@ -1,0 +1,140 @@
+=> file 
+
+=>Identifying Linux File Types
+
+-		= Regular File
+d 		= Directory
+c 		= Character Device File
+s 	 	= Socket File
+p 		= named pipe
+l 		= Symbloic Link
+
+=>Create File
+
+touch l5sample.txt
+
+=>Create & Edit File (concatenate)
+cat > l5example.txt
+hello sir...
+what are you doing
+ctrl+d
+
+=>Create & Edit file
+echo > l5sample.txt
+
+echo "Hello Guys" > l5eg.txt
+cat l5eg.txt 						//Hello Guys
+echo "Hello Ladies..." > l5eg.txt
+cat l5eg.txt 						//Hello Ladies...
+
+
+=>Read File
+cat l5example.txt (1 to all)
+(or)
+head l5example.txt (1 to 10)
+head -5 l5example.txt (1 to 5)
+head -15 l5example.txt (1 to 15)
+(or)
+tail l5example.txt (z to a , 10)
+tail -5 l5example.txt (15 to 11)
+
+=>Check file status
+stat l5example.txt
+
+=>Check file type
+file l5example.txt
+
+=>Update File
+
+=>vim editor 
+sudo apt install vim
+vim filename.fileformat (or) vi filename.fileformat
+
+vim l5example.txt
+:q
+
+
+what are you doing 16
+ctrl + c
+:qa! (for exit editor = no save = quit all buffers without a warning)
+
+vim l5example.txt
+i
+what are you doing 16
+:wq (for exti editor saved = saved = write & quit)
+
+=>nano editor (system default App)
+nano filename.fileformat
+
+vim l5example.txt
+what are you doing 17
+ctrl + x
+y (file save & exit)
+enter
+
+=>gedit editor (System default App - Text Editor)
+gedit filename.
+
+gedit l5example.txt
+
+=Rename file
+mv l5example.txt l5exampletext.txt
+
+
+=Remove File
+rm -i l5example.txt (with information before yu delete y/n)
+rm -v l5sample.txt (show message after delete)
+rm -rf l5sample.txt 
+
+rm myfolder8 		(can't delete folder)
+rm -rf myfolder8	(can)
+
+=>Copy File
+touch l5sample.txt
+cp -r l5sample.txt l5samplebackup.txt
+cp -r l5examplebackup.txt yourfolder8
+cp -r l5examplebackup.txt yourfolder8/
+cp -r l5examplebackup.txt myfolder9/myfolder10
+
+=>Move File
+mv l5sample.txt myfolder9/myfolde8
+mv yourfolder8/l5samplebackup.txt myfolder9/myfolder8
+
+=>Move File & Rename File same time
+mv yourfolder8/l5sample.txt myfolder9/myfolder10/l5samplebackup2.txt
+
+
+=>Show Files
+ls
+ls -l					(-l = long listing,display lots of information)
+ls -lh					(-h = display file size in a human-readable format)
+ls -lh | head  			Pipe ( | )
+ls -lh | head -5
+ls -lh | tail
+ls -lh | tail -3
+ls -lF					(-F = Distinguish directories and files in linux)
+ls -lS					(-S = sort files by file size , biggest to smallest size)
+ls -l					(list order by name , a to z)
+ls -lt					(-t = list order by time , z to a)
+ls -l --full-time		(show by full time)
+
+
+=>Listion File by Type
+ls -l
+ls -F
+ls -lF
+
+Symbol 		Meaning
+/	 = 		Directory
+@ 	 = 		Link
+* 	 = 		Executeable
+
+
+=>man (Such as Help or Browser or Documentation)(manual)
+ctrl+alt+t
+man ls
+man mkdir
+man vim
+man cat
+
+q 		(q = quit)
