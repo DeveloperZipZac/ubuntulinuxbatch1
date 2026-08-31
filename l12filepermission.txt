@@ -59,7 +59,7 @@ type			user/owner 		group 			other
 
 => Commonly Used Permission
 Symbolic 					Octal
--rwx------				700
+-rwx------				    700
 -rwxr-xr-x					755
 -rw-rw-r--					664
 -rw-rw----					660

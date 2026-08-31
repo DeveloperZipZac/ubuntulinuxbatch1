@@ -1,0 +1,253 @@
+=> Web Server 
+
+=> Step 1 : Update Your System 
+
+    sudo apt-get update 
+    sudo apt-get upgrade -y 
+
+-------------------------------
+
+=> Step 2 : Install Apache 
+
+    sudo apt install apache2 
+
+    Question : y 
+
+
+
+        Config : /etc/apache2/apache2.conf         //The main configuration file is located
+
+             sudo a2enmod rewrite                   //(to enable URL rewritting, you can enable the mode rewrite module)
+             sudo systemctl restart apache2 
+
+    Note :  sudo systemctl status apache2
+            sudo systemctl enable apache2 
+            sudo systemctl start apache2
+            sudo systemctl restart apache2 
+
+-------------------------------
+
+=> Step 3 : Manage Firewall 
+
+    ufw status 
+        sudo ufw enable 
+
+    ufw status 
+        sudo ufw allow ssh 
+        sudo ufw allow 3306                             //for mysql port   
+
+    sudo ufw app list
+
+        sudo ufw allow 'Apache'                         // to allow HTTP traffic on port : 80
+        sudo ufw allow 'Apache Secure'                  // to allow HTTPS traffic on port : 443 
+        sudo ufw allow 'Apache Full'                    // to allow both HTTP and HTTPS traffic 
+
+    sudo ufw status 
+    sudo ufw reload
+
+-------------------------------
+
+=> Step 4 : Install MySQL 
+
+    sudo apt install mysql-server 
+
+        Press y|Y for Yes, any other key for No :
+        Remove anonymous users? (Press y|Y for Yes, any other key for No) : 
+        Disallow root login remotely? (Press y|Y for Yes, any other key for No) :
+        Remove test database and access to it? (Press y|Y for Yes, any other key for No) : 
+        Reload privilege tables now? (Press y|Y for Yes, any other key for No) : 
+
+
+    
+    sudo mysql_secure_installation 
+
+        Question : y or n 
+
+    Note : sudo systemctl status mysql              // check MySQL status 
+           sudo systemctl start mysql
+
+    Note : mysql --version                          // check version without login 
+            sudo mysql      or   sudo mysql -u root    or   sudo mysql -u root -p  
+            SELECT version()                        // check version with login
+
+            exit                or          /q 
+
+-------------------------------
+
+=> Step 5 : Install PHP 
+
+    sudo apt install software-properties-common 
+    sudo apt install php                        php -v          or      php --version 
+
+        Question : y 
+
+    sudo nano /var/www/html/info.php        
+
+    <?php 
+        phpinfo();
+    ?>
+
+    Test : enter this url to your browser http://yourseverip/info.php         
+
+-------------------------------
+
+=> Step 6 : Install phpMyAdmin 
+
+    sudo apt install phpmyadmin 
+
+        Question : y                Note : move cursor (tab) / select (space)
+
+        MySQL application password for phpmyadmin: 
+
+    sudo systemctl restart apache2 
+
+    Test : enter this url to your browser http://yourseverip/phpmyadmin
+
+    localhost/phpmyadmin 
+    http://localhost/phpmyadmin 
+
+-------------------------------     
+
+=> Step 7 : Set Password For Root Account (For MySql 8.0 and later version)
+
+    sudo mysql -u root 
+
+    ALTER USER 'root'@'localhost' IDENTIFIED BY 'mydbsever2026';
+    GRANT ALL PRIVILEGES ON *.* TO 'root'@'localhost' WITH GRANT OPTION;
+    FLUSH PRIVILEGES;
+
+    mysql -u root -p -h your ip address 
+    mysql -u root -p -h 139.59.230.166                  //access deny (cuz root account don't have remote permission)
+
+-------------------------------
+
+=> Step 8 : Configure Database Remote Access (Optional)
+
+    sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf            //Edit Mysql Configuration 
+    bind-address = 127.0.0.1 to 0.0.0.0                     //find the line and change 
+
+    sudo systemctl restart mysql 
+
+    sudo mysql -u root -p 
+    mydbsever2026 
+
+    CREATE USER 'user1'@'%' IDENTIFIED BY 'userdbsever2026';
+
+    GRANT ALL PRIVILEGES ON *.* TO 'user1'@'%' WITH GRANT OPTION;
+    FLUSH PRIVILEGES;
+
+    note : ip check 
+
+    linux = ifconfig                         (need to install net-tool)          or              route
+            traceroute 139.59.230.166        (need to install traceroute)
+            whois 139.59.230.166             (need to install whois)
+            ping 139.59.230.166              
+
+    windows = ipconfig 
+              tracert 139.59.230.166 
+              nslookup 139.59.230.166
+              ping 139.59.230.166       or pings 139.59.230.166
+
+
+
+-------------------------------
+
+=> Step 9 : Connect DNS Server (Domain Name Server)
+
+-------------------------------
+
+=> Step 10 : SSL Certificate (Free) 
+
+    continue to Cloud Computing Class
+
+-------------------------------
+
+=> Step 11 : Other 
+
+    =>git 
+        sudo apt-get install git
+        git -v
+
+-------------------------------
+
+    =>composer
+        htttps://getcomposer.org/download/ 
+
+        php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+        php -r "if (hash_file('sha384', 'composer-setup.php') === 'c8b085408188070d5f52bcfe4ecfbee5f727afa458b2573b8eaaf77b3419b0bf2768dc67c86944da1544f06fa544fd47') { echo 'Installer verified'.PHP_EOL; } else { echo 'Installer corrupt'.PHP_EOL; unlink('composer-setup.php'); exit(1); }"
+        php composer-setup.php
+        php -r "unlink('composer-setup.php');"
+
+        sudo mv composer.phar /usr/local/bin/composer
+
+        composer
+
+-------------------------------
+
+
+
+
+
+
+
+
+
+Uninstall 
+=====================================
+=> Uninstall Apache 
+
+    sudo systemctl status apache2 
+    sudo systemctl stop apache2 
+    
+    sudo apt-get purge apache2 
+    sudo apt-get autoremove
+
+    =Remove any remaining configuration files and directories
+    sudo rm -rf /etc/apache2 
+    sudo rm -rf /var/www/html 
+
+    sudo systemctl status apache2
+
+------------------------------------
+
+=> Uninstall nodejs
+    sudo apt remove nodejs 
+    sudo apt remove npm 
+
+------------------------------------
+
+=> Uninstall Mysql
+    sudo systemctl status mysql
+    sudo systemctl stop mysql 
+
+    sudo apt-get purge mysql 
+    sudo apt-get autoremove 
+    sudo apt-get autoclean
+
+    =Remove any remaining configuration files and directories
+    sudo rm -rf /etc/mysql 
+    sudo rm -rf /var/lib/mysql
+    sudo rm -rf /var/log/mysql  
+
+------------------------------------
+
+=> Uninstall PHP 
+    sudo apt remove 'php*' 
+    sudo apt purge 'php*'
+
+    sudo apt-get autoremove 
+    sudo apt-get autoclean
+
+------------------------------------
+
+=> Uninstall Nodejs 
+
+    sudo apt remove nodejs 
+    sudo apt remove npm 
+
+------------------------------------
+
+    
+
+
+

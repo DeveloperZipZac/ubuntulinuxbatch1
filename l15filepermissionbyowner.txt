@@ -1,0 +1,148 @@
+=>File Permission 
+
+compgen -u
+sudo useradd user10 -m
+compgen -u 
+sudo passwd user10 
+new password = 123456789
+retry new password = 123456789 
+
+whoami      // administrator
+cd /
+ls
+cd home 
+ls -l 
+cd user10   //bash: cd: user10: Permission denide 
+exit
+
+su -
+pasword:123456789
+whoami      //root
+cd / 
+ls 
+cd home 
+ls -l 
+cd user10   //can access 
+pwd 
+exit 
+
+su user10 
+123456789 
+whoami      //user10 
+cd /
+ls 
+cd home 
+ls -l 
+cd user10   // can access 
+pwd 
+cd / 
+exit 
+
+=>Remove permission
+
+su user10 
+123456789 
+whoami      //user10 
+cd /
+ls 
+cd home 
+ls -l 
+
+=>Remove Group permission
+chmod g-x user10        //remove execute 
+chmod g-w user10        //remove write
+chmod g-r user10        //remove read
+ls -l
+
+=>Remove Other permission
+chmod o-x user10        //remove execute 
+chmod o-w user10        //remove write
+chmod o-r user10        //remove read
+
+=>Remove User Permission
+chmod u-x user10        //remove execute 
+chmod u-w user10        //remove write
+chmod u-r user10        //remove read
+
+=> Remove All Permission 
+chmod a-r user10        //remove read
+chmod a-w user10        //remove write
+chmod a-x user10        //remove execute
+
+
+=>Add Group permission
+chmod g+x user10        //add execute 
+chmod g+w user10        //add write
+chmod g+r user10        //add read
+ls -l
+
+=>Add Other permission
+chmod o+x user10        //add execute 
+chmod o+w user10        //add write
+chmod o+r user10        //add read
+
+chmod o+rwx user10      //add read write execute
+
+=>Add User Permission
+chmod u+x user10        //add execute 
+chmod u+w user10        //add write
+chmod u+r user10        //add read
+
+=>Add All Permission 
+chmod a+r user10        //add read
+chmod a+w user10        //add write
+chmod a+x user10        //add execute
+chmod a+rwx user10      //add read write execute
+
+========================
+
+=> Change Group Ownership (chgrp = change group ownership) (-R = Recursively , to recursively change to the group ownership)
+syntax : sudo chgrp -R groupname directory
+sudo chgrp -R user10 user2 user10
+
+cd /            //administrator
+cd home
+ls -l 
+sudo chgrp -R user2 user10 
+ls -l
+exit
+
+=> Change Folder Ownership 
+syntax : sudo chown -R newowner:groupname directory (chown = change file owner and group) 
+
+=> Permission Using Numeric Mode
+chmod ugo+r directory 
+or 
+chmod 444 directory
+
+su user2 
+123456789
+cd / 
+cd home 
+ls -l
+
+chmod 777 user10        //rwxrwxrwx
+ls
+chmod 444 user2         //r--r--r--
+ls 
+chmod 755 user 2        ///rwxr-xr-x
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

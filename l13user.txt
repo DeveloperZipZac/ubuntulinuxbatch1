@@ -11,10 +11,42 @@ whoami					 // zipzac
 =>Check Host Name
 hostname				 // zipzac-7460
 
+=>Change Host Name
+hostnamectl set-hostname ZipZac-PC
+
+=>Server Uptime
+uptime
+
+top
+ctrl+c (exit)
+
+w
+ctrl+c (exit)
+
+sudo atp-get install glances
+glances
+ctrl+c (exit)
+
 =>Check 32bit processor or 64bit processor
 uname -a 
 uname -i or uname -m		//x86_64
 getconf LONG_BIT			//64
+
+==================
+
+=> Check Ubuntu Version
+hostnamectl 				//detail info..
+cat /etc/os-release			//detil info .. 
+cat /etc/issue				//ubuntu 23.04 \n \1
+
+==================
+
+=> Upgrade New Os Version 
+hostnamectl
+do-release-upgrade -c		(check for a new Ubuntu release versio before upgrade)
+sudo do-release-upgrade
+
+===================
 
 
 =>Login as Root User
